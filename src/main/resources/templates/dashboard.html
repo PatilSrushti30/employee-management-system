@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Dashboard</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+	<style>
+    body {
+        background: linear-gradient(135deg, #eef2ff, #f8fafc);
+        min-height: 100vh;
+    }
+
+    .welcome-section {
+        max-width: 1150px;
+        margin: 25px auto 15px;
+        padding: 25px 30px;
+        box-sizing: border-box;
+        background: #ffffff;
+        border: 1px solid #e5eaf3;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(31, 41, 55, 0.07);
+    }
+
+    .welcome-text h2 {
+        color: #1e3a8a;
+        font-size: 27px;
+        margin: 0 0 8px;
+    }
+
+    .welcome-text p {
+        color: #64748b;
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .logout-area {
+        max-width: 1150px;
+        margin: 0 auto 15px;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .logout-btn {
+        background: #dc2626;
+        color: white;
+        padding: 11px 22px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.2s;
+    }
+
+    .logout-btn:hover {
+        background: #b91c1c;
+        transform: translateY(-2px);
+    }
+
+    .container {
+        max-width: 1150px;
+        margin: 15px auto 30px;
+        padding: 35px;
+        box-sizing: border-box;
+        background: #ffffff;
+        border-radius: 18px;
+        box-shadow: 0 12px 35px rgba(31, 41, 55, 0.10);
+    }
+
+    .container h1 {
+        font-size: 30px;
+        color: #172554;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .dashboard-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        margin: 30px 0;
+    }
+
+    .card {
+        position: relative;
+        overflow: hidden;
+        padding: 30px 20px;
+        border-radius: 16px;
+        color: white;
+        text-align: center;
+        box-shadow: 0 8px 22px rgba(31, 41, 55, 0.12);
+        transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 28px rgba(31, 41, 55, 0.17);
+    }
+
+    .card h2 {
+        position: relative;
+        font-size: 17px;
+        margin: 0 0 15px;
+        color: white;
+    }
+
+    .card p {
+        position: relative;
+        font-size: 32px;
+        font-weight: bold;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .employees-card {
+        background: linear-gradient(135deg, #2563eb, #60a5fa);
+    }
+
+    .departments-card {
+        background: linear-gradient(135deg, #059669, #34d399);
+    }
+
+    .salary-card {
+        background: linear-gradient(135deg, #d97706, #fbbf24);
+    }
+
+    .dashboard-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 15px;
+    margin-top: 30px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dashboard-actions .btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 12px 10px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.dashboard-actions .btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 7px 16px rgba(31, 41, 55, 0.15);
+}
+
+
+    .dashboard-actions .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 7px 16px rgba(31, 41, 55, 0.15);
+    }
+
+    /* Tablet Responsive */
+
+@media screen and (max-width: 768px) {
+
+    .welcome-section {
+        width: 92%;
+        padding: 20px;
+    }
+
+    .welcome-text h2 {
+        font-size: 22px;
+    }
+
+    .logout-area {
+        width: 92%;
+    }
+
+    .container {
+        width: 92%;
+        padding: 22px;
+    }
+
+    .container h1 {
+        font-size: 24px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .card {
+        padding: 25px 15px;
+    }
+
+    .card p {
+        font-size: 26px;
+    }
+
+    .dashboard-actions {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .dashboard-actions .btn {
+        flex: 1 1 45%;
+        white-space: normal;
+    }
+
+    .department-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .department-table {
+        min-width: 350px;
+    }
+}
+
+/* Mobile Responsive */
+
+@media screen and (max-width: 480px) {
+
+    .welcome-section {
+        width: 95%;
+        padding: 18px;
+    }
+
+    .welcome-text h2 {
+        font-size: 19px;
+    }
+
+    .welcome-text p {
+        font-size: 13px;
+    }
+
+    .logout-area {
+        width: 95%;
+    }
+
+    .container {
+        width: 95%;
+        padding: 18px;
+    }
+
+    .container h1 {
+        font-size: 21px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card {
+        padding: 22px 15px;
+    }
+
+    .card p {
+        font-size: 28px;
+    }
+
+    .dashboard-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dashboard-actions .btn {
+        width: 100%;
+        flex: none;
+    }
+
+    .department-section h2 {
+        font-size: 19px;
+    }
+}
+</style>
+	
+
+    
+</head>
+
+<body>
+<div class="welcome-section">
+    <div class="welcome-text">
+        <h2>Welcome back, <span th:text="${username}">User</span>! 👋</h2>
+        <p>Here's your Employee Management Dashboard.</p>
+    </div>
+</div>
+
+<div class="logout-area">
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="logout-btn">
+            ↪ Logout
+        </button>
+    </form>
+</div>
+
+<div class="container">
+
+    <h1>Employee Management Dashboard</h1>
+
+    <div class="dashboard-cards">
+
+        <div class="card employees-card">
+            <h2>Total Employees</h2>
+            <p th:text="${totalEmployees}">0</p>
+        </div>
+
+        <div class="card departments-card">
+            <h2>Total Departments</h2>
+            <p th:text="${totalDepartments}">0</p>
+        </div>
+
+        <div class="card salary-card">
+            <h2>Average Salary</h2>
+            <p>
+                ₹<span th:text="${#numbers.formatDecimal(averageSalary, 1, 2)}">0.00</span>
+            </p>
+        </div>
+
+    </div>
+
+    <div class="department-section">
+    <h2>Department-wise Employee Count</h2>
+
+
+<div class="department-table-wrapper">
+    <table class="department-table">
+        <thead>
+            <tr>
+                <th>Department</th>
+                <th>Total Employees</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="dept : ${departmentCounts}">
+                <td th:text="${dept[0] != null ? dept[0] : 'Not Assigned'}">
+                    IT
+                </td>
+                <td th:text="${dept[1]}">0</td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(departmentCounts)}">
+                <td colspan="2" class="empty-departments">
+                    No department data available.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+</div>
+
+	<div class="dashboard-actions">
+
+
+		<a th:href="@{/employees}" class="btn search-btn">
+    			View All Employees
+		</a>
+
+		<a th:href="@{/employees/add}" class="btn add-btn">
+    		+ Add New Employee
+		</a>
+
+		<a th:href="@{/}" class="btn clear-btn">
+    		Home
+		</a>
+</div>
+
+</body>
+</html>

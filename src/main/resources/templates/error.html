@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Error | Employee Management System</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+    <style>
+        .error-container {
+            max-width: 600px;
+            margin: 100px auto;
+            padding: 40px 30px;
+            text-align: center;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+            box-sizing: border-box;
+        }
+
+        .error-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .error-container h1 {
+            color: #dc2626;
+            margin-bottom: 15px;
+        }
+
+        .error-container p {
+            color: #64748b;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .error-home-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .error-home-btn:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="error-container">
+
+        <div class="error-icon">⚠️</div>
+
+        <h1>Oops! Something went wrong.</h1>
+
+        <p th:text="${errorMessage}">
+            Something went wrong. Please try again later.
+        </p>
+
+        <a th:href="@{/dashboard}" class="error-home-btn">
+            🏠 Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

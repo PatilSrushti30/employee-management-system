@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .header {
+            background: #ffffff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .header h1 {
+            color: #1e3a8a;
+            margin: 0;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .container h2 {
+            color: #1e3a8a;
+            margin-bottom: 25px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .detail-card {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .detail-card span {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .detail-card p {
+            color: #1e293b;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 0;
+        }
+
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 18px;
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .logout-btn {
+                width: 100%;
+                box-sizing: border-box;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Employee Dashboard</h1>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+        </form>
+    </div>
+
+    <div class="container">
+
+        <h2>
+            Welcome, <span th:text="${employee.name}"></span>!
+        </h2>
+
+        <div class="details">
+
+            <div class="detail-card">
+                <span>Employee ID</span>
+                <p th:text="${employee.id}"></p>
+            </div>
+
+            <div class="detail-card">
+                <span>Employee Name</span>
+                <p th:text="${employee.name}"></p>
+            </div>
+
+            <div class="detail-card">
+                <span>Email Address</span>
+                <p th:text="${employee.email}"></p>
+            </div>
+
+            <div class="detail-card">
+                <span>Department</span>
+                <p th:text="${employee.department}"></p>
+            </div>
+
+            <div class="detail-card">
+                <span>Salary</span>
+                <p th:text="${employee.salary}"></p>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Login</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+    
+    <style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #eef2ff, #dbeafe, #f8fafc);
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 420px;
+        padding: 40px 35px;
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 22px;
+        box-shadow: 0 18px 45px rgba(30, 64, 175, 0.12);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .login-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 50px rgba(30, 64, 175, 0.17);
+    }
+
+    .login-card h1 {
+        text-align: center;
+        font-size: 29px;
+        color: #1e3a8a;
+        margin: 0 0 10px;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 9px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .form-group input {
+        display: block;
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        background: #f8fafc;
+        color: #1e293b;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input:focus {
+        border-color: #3b82f6;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+    }
+
+    .form-group input::placeholder {
+        color: #94a3b8;
+    }
+
+    .login-button {
+        width: 100%;
+        padding: 14px;
+        margin-top: 5px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 6px 15px rgba(37, 99, 235, 0.22);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .login-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(37, 99, 235, 0.28);
+    }
+
+    .login-button:focus-visible {
+        outline: 3px solid #93c5fd;
+        outline-offset: 3px;
+    }
+
+    .message {
+        text-align: center;
+        margin-bottom: 18px;
+        padding: 11px;
+        border-radius: 8px;
+        background: #fef2f2;
+        color: #b91c1c;
+        font-size: 13px;
+    }
+
+    .message.success {
+        background: #ecfdf5;
+        color: #047857;
+    }
+
+    .success-message {
+        text-align: center;
+        margin-bottom: 18px;
+        padding: 11px;
+        border-radius: 8px;
+        background: #ecfdf5;
+        color: #047857;
+        font-size: 13px;
+    }
+
+/* Tablet Responsive */
+
+@media screen and (max-width: 768px) {
+    body {
+        padding: 25px;
+    }
+
+    .login-card {
+        max-width: 420px;
+    }
+}
+
+/* Mobile Responsive */
+
+@media screen and (max-width: 480px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .login-card {
+        width: 100%;
+        padding: 30px 22px;
+        border-radius: 18px;
+    }
+
+    .login-card h1 {
+        font-size: 25px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .login-button {
+        width: 100%;
+        padding: 13px;
+    }
+}
+</style>
+    
+
+
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <h1>Employee Login</h1>
+
+    <p class="subtitle">Sign in to your account</p>
+
+    <p class="message" th:if="${param.error}">
+        Invalid username or password.
+    </p>
+
+    <p class="message success" th:if="${param.logout}">
+        You have been logged out successfully.
+    </p>
+
+
+	<div th:if="${param.registered}" class="success-message">
+    Registration successful! Please login.
+</div>
+	
+    <form th:action="@{/login}" method="post">
+
+	<input type="hidden"
+       th:name="${_csrf.parameterName}"
+       th:value="${_csrf.token}">
+       
+        <div class="form-group">
+            <label for="username">Username</label>
+
+            <input type="text"
+                   id="username"
+                   name="username"
+                   placeholder="Enter username"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter password"
+                   required>
+        </div>
+
+        <button type="submit" class="login-button">
+            Login
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

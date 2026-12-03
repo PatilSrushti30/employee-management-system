@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Employee</title>
+
+
+<style>
+   body {
+font-family: Arial, sans-serif;
+background: #f0f4f8;
+padding: 40px 15px;
+margin: 0;
+}
+
+.container {
+max-width: 500px;
+margin: auto;
+background: white;
+padding: 30px;
+border-radius: 12px;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+h1 {
+text-align: center;
+color: #1d4ed8;
+margin-bottom: 25px;
+}
+
+label {
+display: block;
+margin-top: 15px;
+font-weight: bold;
+}
+
+input {
+width: 100%;
+box-sizing: border-box;
+padding: 11px;
+margin-top: 6px;
+border: 1px solid #cccccc;
+border-radius: 6px;
+}
+
+/* Invalid Field Styling */
+input:invalid {
+    border: 1px solid #dc2626;
+}
+
+/* Valid Field Styling */
+input:valid {
+    border: 1px solid #16a34a;
+}
+
+/* Focus Styling */
+input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+input:focus {
+outline: none;
+border-color: #2563eb;
+box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Buttons alignment */
+.form-actions {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 12px;
+flex-wrap: wrap;
+margin-top: 25px;
+}
+
+.form-actions button,
+.form-actions a {
+display: inline-flex;
+justify-content: center;
+align-items: center;
+min-height: 46px;
+box-sizing: border-box;
+margin: 0;
+padding: 11px 16px;
+border: none;
+border-radius: 7px;
+text-decoration: none;
+cursor: pointer;
+font-size: 14px;
+font-weight: bold;
+font-family: Arial, sans-serif;
+}
+
+.form-actions button {
+background: #1d4ed8;
+color: white;
+}
+
+.form-actions button:hover {
+background: #1e40af;
+}
+
+.cancel-btn {
+background: #eef2ff;
+color: #1d4ed8;
+}
+
+.cancel-btn:hover {
+background: #dbeafe;
+}
+
+.home-btn {
+background: #16a34a;
+color: white;
+}
+
+.home-btn:hover {
+background: #15803d;
+}
+
+/* Tablet Responsive */
+
+@media screen and (max-width: 768px) {
+    body {
+        padding: 25px 15px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 500px;
+        box-sizing: border-box;
+    }
+}
+
+/* Mobile Responsive */
+
+@media screen and (max-width: 480px) {
+
+    body {
+        padding: 20px 10px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 20px 15px;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .form-actions button,
+    .form-actions a {
+        width: 100%;
+        min-height: 44px;
+    }
+}
+
+</style>
+
+
+</head>
+
+<body>
+<div class="container">
+    <h1>Update Employee</h1>
+
+
+<form th:action="@{/employees/update/{id}(id=${employee.id})}"
+      th:object="${employee}"
+      method="post"
+      onsubmit="return confirm('Are you sure you want to update this employee?');">
+
+    <label for="name">Employee Name</label>
+<input type="text" id="name" th:field="*{name}">
+
+<div th:if="${#fields.hasErrors('name')}"
+     style="color: red; font-size: 13px; margin-top: 5px;">
+
+    <span th:if="${#strings.isEmpty(employee.name)}">
+        Name is required
+    </span>
+
+    <span th:unless="${#strings.isEmpty(employee.name)}"
+          th:errors="*{name}">
+    </span>
+</div>
+
+    <label for="email">Email</label>
+<input type="email" id="email" th:field="*{email}">
+
+<div th:if="${#fields.hasErrors('email')}"
+     th:errors="*{email}"
+     style="color: red; font-size: 13px; margin-top: 5px;">
+</div>
+
+    <label for="department">Department</label>
+<input type="text" id="department" th:field="*{department}">
+
+<div th:if="${#fields.hasErrors('department')}"
+     style="color: red; font-size: 13px; margin-top: 5px;">
+
+    <span th:if="${#strings.isEmpty(employee.department)}">
+        Department is required
+    </span>
+
+    <span th:unless="${#strings.isEmpty(employee.department)}"
+          th:errors="*{department}">
+    </span>
+</div>
+
+    <label for="salary">Salary</label>
+<input type="number" id="salary" th:field="*{salary}"
+       min="0" step="0.01">
+
+<div th:if="${#fields.hasErrors('salary')}"
+     th:errors="*{salary}"
+     style="color: red; font-size: 13px; margin-top: 5px;">
+</div>
+
+   <div class="form-actions">
+    <button type="submit">Update Employee</button>
+    <a th:href="@{/employees}" class="cancel-btn">Cancel</a>
+    <a th:href="@{/dashboard}" class="home-btn">🏠 Home</a>
+</div>
+
+</form>
+
+</div>
+</body>
+</html>

@@ -42,3 +42,20 @@ The Employee Management System is a Java Full Stack web application developed to
 
 ## Author
 Developed as a Java Full Stack Development project.
+
+## Project Screenshots
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Registration Page
+![Registration Page](screenshots/registration.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Employee List
+![Employee List](screenshots/employee-list.png)
+
+### Add Employee
+![Add Employee](screenshots/add-employee.png)
